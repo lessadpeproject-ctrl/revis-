@@ -1,6 +1,6 @@
 /* HUD (os textos pequenos nos cantos do hero). Lê os números do HTML: <span data-hud="hora|agora|hoje">.
    O valor escrito é o de chegada; data-de é de onde a contagem começa.
-   No Revisô: hora = relógio da cena (anda em tempo real); hoje = "100 vagas" (só conta de 0 até 100). */
+   No Revisô: hora = relógio da cena (anda em tempo real); "agora" e "hoje" não são usados (o HUD da direita é texto fixo, sem contador). */
 const paraMinutos = (txt) => { const [h, m] = String(txt).split(':').map(Number); return (h || 0) * 60 + (m || 0); };
 const paraHora = (min) => { const t = ((Math.floor(min) % 1440) + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
 const paraNumero = (txt) => Number(String(txt).trim().replace(/\./g, '').replace(',', '.')) || 0;

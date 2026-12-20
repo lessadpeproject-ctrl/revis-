@@ -475,11 +475,6 @@ main.lp > .fecho {
 }
 
 /* planos */
-.lp-lanc__voce {
-  margin: 0 0 4px;
-  font-weight: 700;
-  font-size: 1.05rem;
-}
 .lp-lanc__pro {
   margin: 10px 0 0;
   font-size: 0.95rem;
@@ -547,87 +542,6 @@ main.lp > .fecho {
   margin-bottom: 10px;
 }
 
-.lp-lanc__vagas i.usada {
-  opacity: 0.18;
-  background: #fff6ec;
-}
-.lp-lanc__ao {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 246, 236, 0.12);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  vertical-align: top;
-}
-.lp-lanc__ao[hidden] {
-  display: none;
-}
-.lp-lanc__ao i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #7fe7a0;
-  position: relative;
-}
-/* pulso só com transform e opacity (box-shadow animado repintava a cada quadro) */
-.lp-lanc__ao i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: rgba(127, 231, 160, 0.6);
-  animation: lp-pulso 1.8s ease-out infinite;
-}
-@keyframes lp-pulso {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  70%,
-  100% {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lp-lanc__ao i::after {
-    animation: none;
-    opacity: 0;
-  }
-}
-.lp-aviso {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: min(340px, calc(100% - 32px));
-  padding: 12px 16px;
-  border-radius: 18px;
-  background: rgba(255, 250, 244, 0.92);
-  color: var(--cor-tinta);
-  box-shadow: 0 14px 34px rgba(60, 40, 80, 0.22);
-  font-size: 0.9rem;
-  transform: translateY(140%);
-  transition: transform 0.5s var(--suave);
-  text-decoration: none;
-  cursor: pointer;
-}
-.lp-aviso.on {
-  transform: none;
-}
-.lp-aviso svg {
-  width: 30px;
-  height: 30px;
-  flex: none;
-}
-
 .lp-lanc__h {
   font-size: clamp(1.05rem, 1.6vw, 1.45rem);
   line-height: 1.3;
@@ -641,37 +555,6 @@ main.lp > .fecho {
   color: transparent;
 }
 
-.lp-lanc__vagas {
-  flex: none;
-  display: grid;
-  grid-template-columns: repeat(20, 8px);
-  gap: 7px;
-  position: relative;
-  padding-bottom: 22px;
-}
-.lp-lanc__vagas i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff6ec;
-  opacity: 0.85;
-}
-.lp-lanc__vagas i:nth-child(7n + 3) {
-  background: #ff9ecf;
-}
-.lp-lanc__vagas i:nth-child(11n + 5) {
-  background: #7fe7f2;
-}
-
-.lp-lanc__vagas::after {
-  content: attr(data-rot);
-  position: absolute;
-  right: 0;
-  bottom: -20px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  opacity: 0.75;
-}
 
 .lp-cards {
   display: grid;
@@ -1242,16 +1125,6 @@ main.lp > .fecho {
     padding: 20px;
   }
 
-  .lp-lanc__vagas {
-    width: 100%;
-    grid-template-columns: repeat(20, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .lp-lanc__vagas i {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-  }
 
   .lp-cards {
     gap: 10px;
