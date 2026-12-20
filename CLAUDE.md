@@ -34,7 +34,7 @@ Versões travadas: vite 8.3.3, gsap 3.15.0, @fontsource-variable/archivo 5.3.0, 
 | `public/app/apostilas/*.json` | apostilas da biblioteca (PDF pelo tipo `"apostila"` do modelo: estilo **editorial misto** na personalizada) |
 | `public/app/pdf/modelo.js` | **modelo único dos PDFs** (revisão, plano de aula, material do professor), versões *personalizada* (colagem: papel, jornal, estrelas, ondas e a Nuvi) e *simples* (família: papel branco com a Nuvi; professor: ABNT). Divide as páginas sozinho. Texturas: `papel.jpg`, `jornal.jpg` (carregam só ao gerar) |
 | `public/app/nuvi.json` | **Aprenda com a Nuvi** (aba LER da família): Nuvi Leituras (alfabetização), Nuvi Livros (10 historinhas) e Nuvi Projetos (férias). Gerado por `pdf/conteudo/nuvi_conteudo.py`; PDF pelo tipo `"ficha"` do modelo |
-| `public/vagas.json` | **contador de vagas do lançamento**: `vendidas` = número REAL vendido; `hoje` + `data` (AAAA-MM-DD) = vendas reais do dia, que mostram o aviso só naquele dia. Nunca inventar números (propaganda enganosa, CDC art. 37). Depois do pagamento, o servidor atualiza |
+| `public/familias/index.html` | **landing só para famílias** (`/familias/`): página estática leve (CSS/JS embutidos, sem GSAP), antes/depois, teste grátis, planos com os mesmos links Wiapy, garantia e dúvidas; DeuROI + Pixel + cópia do `rastreamento.js`. O contador de vagas saiu do site (dez/2026): nada de urgência ou escassez inventada |
 | `public/exemplos/` | PDFs e prévias (WebP) do teste grátis da landing (exemplos prontos, não chamam a IA) |
 | `pdf/gerar_pdf.py` | gera PDFs em lote com o **mesmo** `modelo.js` do app: `python3 pdf/gerar_pdf.py pdf/conteudo/exemplo-revisao.json` → `pdf/saida/` (as duas versões). Exemplos de JSON em `pdf/conteudo/exemplo-*.json` |
 | `pdf/build.py` | gerador antigo das apostilas longas e do caderno de aulas (design editorial); prompts de produção em `pdf/PROMPTS-PRODUCAO.md` |
@@ -80,7 +80,7 @@ Versões travadas: vite 8.3.3, gsap 3.15.0, @fontsource-variable/archivo 5.3.0, 
 ## Supabase e Netlify (dez/2026)
 - Supabase: projeto `reviso` (id gjfycnjiasdozawkcnup, São Paulo). Detalhes em `supabase/LEIA.md`; tabelas em `supabase/migrations/`; função da IA em `supabase/functions/ia/index.ts`.
 - O app (public/app/index.html) entra com e-mail e senha (telas: entrar, primeiro acesso, esqueci a senha e nova senha pelo link do e-mail), salva o estado em `estados` e chama a IA pela função `ia` (as chaves do Gemini NUNCA vão para o navegador). Sem conta, há o modo demonstração (só no aparelho).
-- O plano vem da tabela `assinaturas` (não do navegador). As vagas do site vêm da tabela `vagas` (com vagas.json como reserva).
+- O plano vem da tabela `assinaturas` (não do navegador). A tabela `vagas` continua no banco, mas o site não mostra mais contador de vagas.
 - Netlify: publicar a pasta `dist` (gerada por build/montar.py) com netlify.toml (publish = ".", sem build).
 
 ## Produção dos materiais (dez/2026)
